@@ -1,0 +1,14 @@
+diff --git a/src/osdep/amiberry.cpp b/src/osdep/amiberry.cpp
+index d6a4a00..4c4b94f 100644
+--- a/src/osdep/amiberry.cpp
++++ b/src/osdep/amiberry.cpp
+@@ -12674,6 +12674,9 @@ static void ensure_whdboot_runtime_directories()
+ 
+ 	for (const auto* subdirectory : subdirectories)
+ 		ensure_directory_exists(join_path(whdboot_path, subdirectory));
++
++	// keep EmulationStation from listing this folder (boot-data.zip looks like a game)
++	std::ofstream(join_path(whdboot_path, "noload.txt"), std::ios::app);
+ }
+ 
+ extern std::string get_xml_timestamp(const std::string& xml_filename);
